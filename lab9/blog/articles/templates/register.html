@@ -1,0 +1,68 @@
+{% load static %}
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Регистрация</title>
+    <link rel="stylesheet" href="{% static 'css/archive.css' %}" />
+  </head>
+  <body>
+    <div class="header">
+      <div class="header-navbar">
+        <a href="{% url 'archive' %}"><img class="logo" src="{% static 'img/dpb-logo.png' %}" /></a>
+        <p class="service-title">Блог сайт</p>
+        <div class="nav-actions">
+          {% if user.is_authenticated %}
+          <a href="{% url 'register' %}" class="register-link">{{ user.username }}</a>
+          <a href="{% url 'create_post' %}" class="register-link">Новая статья</a>
+          <a href="{% url 'logout' %}" class="register-link">Покинуть</a>
+          {% else %}
+          <a href="{% url 'register' %}" class="register-link">Создать аккаунт</a>
+          <a href="{% url 'login' %}" class="register-link">Авторизация</a>
+          <a href="{% url 'create_post' %}" class="register-link">Новая статья</a>
+          {% endif %}
+        </div>
+      </div>
+      <div class="parallax-banner">
+        <div class="icons-for-parallax">
+          <img class="icon-for-parallax-first" src="{% static 'img/article-icon-for-parallax.png' %}" />
+          <img class="icon-for-parallax-second" src="{% static 'img/article-icon-for-parallax.png' %}" />
+          <img class="icon-for-parallax-third" src="{% static 'img/article-icon-for-parallax.png' %}" />
+        </div>
+      </div>
+    </div>
+    <div class="create-page">
+      <div class="create-card">
+        <a href="{% url 'archive' %}" class="back-link">&larr; К списку статей</a>
+        <h2 class="create-title">Регистрация</h2>
+        <form method="POST" class="create-form">
+          {% csrf_token %}
+          <div class="form-group">
+            <label for="id_username">Имя пользователя</label>
+            <input type="text" id="id_username" name="username" placeholder="Придумайте логин" value="{{ form.username }}">
+          </div>
+          <div class="form-group">
+            <label for="id_email">Email</label>
+            <input type="email" id="id_email" name="email" placeholder="Введите email" value="{{ form.email }}">
+          </div>
+          <div class="form-group">
+            <label for="id_password">Пароль</label>
+            <input type="password" id="id_password" name="password" placeholder="Придумайте пароль">
+          </div>
+          <div class="form-actions">
+            <input type="submit" value="Создать аккаунт" class="btn-submit">
+          </div>
+        </form>
+        {% if form.errors %}
+        <div class="field-errors">{{ form.errors }}</div>
+        {% endif %}
+        <p class="login-hint">Уже есть аккаунт? <a href="{% url 'login' %}">Войти</a></p>
+      </div>
+    </div>
+    <script src="{% static 'js/jquery.js' %}"></script>
+    <script src="{% static 'js/helloworld.js' %}"></script>
+    <script src="{% static 'js/fold-post.js' %}"></script>
+    <script src="{% static 'js/highlight-post.js' %}"></script>
+    <script src="{% static 'js/parallax.js' %}"></script>
+  </body>
+</html>
